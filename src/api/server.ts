@@ -44,6 +44,9 @@ import {
     type LayerScores,
 } from '../core/scoring.js';
 
+// OKX ASP adapter — manifest + bundle-detect + bilingual verdict (hackathon edge)
+import { attachOkxEndpoints, bilingualSummary } from './okx-asp.js';
+
 // ── Types ────────────────────────────────────────────────────────────────────
 
 interface FullCheckResult {
@@ -845,10 +848,18 @@ async function scanToken(){
     return app;
 }
 
+// OKX ASP adapter — attach /manifest, /v1/bundle-detect/:mint, /okx-health
+// Call after buildApp to keep upstream routes intact and minimize diff.
+export function buildOkxApp(): express.Express {
+    const app = createApp();
+    attachOkxEndpoints(app);
+    return app;
+}
+
 // ── Start Server ─────────────────────────────────────────────────────────────
 
 export function startServer(): void {
-    const app = createApp();
+    const app = buildOkxApp();
 
     // Periodic cleanup of rate limit entries + payment cache
     setInterval(cleanupRateLimits, 60_000);

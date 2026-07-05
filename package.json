@@ -1,11 +1,11 @@
 {
-  "name": "sicarius-guard",
-  "version": "1.1.0",
+  "name": "meme-oracle-asp",
+  "version": "1.1.0-okx",
   "description": "Solana Token & NFT Safety Oracle — 12-layer rug pull, honeypot, LP lock, deployer recon, and NFT analysis for AI agents via MCP",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "sicarius-guard": "dist/mcp-server.js"
+    "meme-oracle-asp": "dist/mcp-server.js"
   },
   "files": [
     "dist",
